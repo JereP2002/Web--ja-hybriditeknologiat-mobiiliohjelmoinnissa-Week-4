@@ -3,15 +3,15 @@ import { Todo } from "./Todo";
 
 interface TodoItemProps {
   item: Todo;
-  toggleTodo: (id: number, completed: boolean) => Promise<void>;
-  deleteTodo: (id: number) => Promise<void>;
+  toggleTodo: (id: number) => void;
+  deleteTodo: (id: number) => void;
 }
 
 export default function Row({ item, toggleTodo, deleteTodo }: TodoItemProps) {
   return (
     <TouchableOpacity
       style={styles.row}
-      onPress={() => toggleTodo(item.id, item.completed)}
+      onPress={() => toggleTodo(item.id)}
       onLongPress={() => deleteTodo(item.id)}
     >
       <Text style={[
